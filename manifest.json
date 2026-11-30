@@ -1,0 +1,16 @@
+{
+  "name": "暗房手记",
+  "short_name": "暗房手记",
+  "description": "胶卷拉片与底片故事记录",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#141413",
+  "theme_color": "#141413",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
