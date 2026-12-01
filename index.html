@@ -1302,7 +1302,8 @@
       view.classList.remove('flex');
     });
 
-    // ==================== GITHUB PRIVATE CLOUD SYNC (PER-ROLL + PROGRESS) ====================
+    // ==================== GITHUB PRIVATE CLOUD SYNC (INCREMENTAL PER-PHOTO + RESUMABLE) ====================
+    const GH_META_PATH = 'rolls_meta.json';
     const GH_INDEX_PATH = 'rolls_index.json';
     const GH_LEGACY_PATH = 'darkroom_backup.json';
 
@@ -1333,18 +1334,39 @@
       return btoa(bin);
     }
 
-    async function ghPutFile(repo, token, filePath, jsonText) {
-      const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
-      let sha = null;
+    async function ghListExistingPaths(repo, token) {
       try {
-        const checkRes = await fetch(apiUrl, {
+        const res = await fetch(`https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`, {
           headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
         });
-        if (checkRes.ok) {
-          const info = await checkRes.json();
-          sha = info.sha || null;
+        if (!res.ok) return new Map();
+        const data = await res.json();
+        const map = new Map();
+        if (Array.isArray(data.tree)) {
+          data.tree.forEach(item => {
+            if (item.path) map.set(item.path, item.sha);
+          });
         }
-      } catch (err) {}
+        return map;
+      } catch (e) {
+        return new Map();
+      }
+    }
+
+    async function ghPutFile(repo, token, filePath, jsonText, existingSha = null) {
+      const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+      let sha = existingSha;
+      if (!sha) {
+        try {
+          const checkRes = await fetch(apiUrl, {
+            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+          });
+          if (checkRes.ok) {
+            const info = await checkRes.json();
+            sha = info.sha || null;
+          }
+        } catch (err) {}
+      }
 
       const payload = {
         message: `Sync ${filePath}`,
@@ -1397,22 +1419,45 @@
       const statusEl = document.getElementById('gh-status');
       const uploadBtn = document.getElementById('gh-upload-btn');
       uploadBtn.disabled = true;
+      statusEl.textContent = '正在比对云端照片...';
 
       try {
-        for (let i = 0; i < rolls.length; i++) {
-          const r = rolls[i];
-          statusEl.textContent = `正在上传第 ${i + 1}/${rolls.length} 卷...`;
-          await ghPutFile(repo, token, `rolls/${r.id}.json`, JSON.stringify(r));
+        const existingMap = await ghListExistingPaths(repo, token);
+        const pendingFrames = [];
+        rolls.forEach(r => {
+          (r.frames || []).forEach(f => {
+            const fPath = `frames/${r.id}/${f.id}.json`;
+            if (!existingMap.has(fPath)) {
+              pendingFrames.push({ rollId: r.id, frame: f, path: fPath });
+            }
+          });
+        });
+
+        let uploadedCount = 0;
+        for (let i = 0; i < pendingFrames.length; i++) {
+          const item = pendingFrames[i];
+          statusEl.textContent = `上传新照片 ${i + 1}/${pendingFrames.length} (已跳过已传)...`;
+          await ghPutFile(repo, token, item.path, JSON.stringify({ id: item.frame.id, src: item.frame.src }));
+          uploadedCount++;
         }
-        statusEl.textContent = '正在保存目录...';
-        const indexList = rolls.map(r => r.id);
-        await ghPutFile(repo, token, GH_INDEX_PATH, JSON.stringify({ updatedAt: Date.now(), rollIds: indexList }));
+
+        statusEl.textContent = '正在同步笔记与目录...';
+        const metaRolls = rolls.map(r => ({
+          ...r,
+          frames: (r.frames || []).map(f => ({
+            id: f.id,
+            location: f.location || '',
+            mood: f.mood || ''
+          }))
+        }));
+        await ghPutFile(repo, token, GH_META_PATH, JSON.stringify({ updatedAt: Date.now(), rolls: metaRolls }), existingMap.get(GH_META_PATH) || null);
+
         const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        statusEl.textContent = `已云端保存 (${nowStr})`;
-        showToast('全部胶卷已分卷保存到 GitHub 私有云盘');
+        statusEl.textContent = `已同步 (${nowStr})`;
+        showToast(uploadedCount > 0 ? `已上传 ${uploadedCount} 张新照片，其余已自动跳过` : '云端已是最新，无需重复上传');
       } catch (err) {
-        statusEl.textContent = '上传失败';
-        showToast(err.message || '云端保存失败，请检查网络或 Token');
+        statusEl.textContent = '上传中断（可点此续传）';
+        showToast(err.message || '云端保存中断，下次点击将自动跳过已传照片');
       } finally {
         uploadBtn.disabled = false;
       }
@@ -1432,18 +1477,49 @@
       statusEl.textContent = '正在读取云端目录...';
 
       try {
-        const indexData = await ghGetRawJson(repo, token, GH_INDEX_PATH);
+        const metaData = await ghGetRawJson(repo, token, GH_META_PATH);
         let restoredRolls = [];
-        if (indexData && Array.isArray(indexData.rollIds)) {
-          for (let i = 0; i < indexData.rollIds.length; i++) {
-            statusEl.textContent = `正在恢复第 ${i + 1}/${indexData.rollIds.length} 卷...`;
-            const rollObj = await ghGetRawJson(repo, token, `rolls/${indexData.rollIds[i]}.json`);
-            if (rollObj && rollObj.id) restoredRolls.push(rollObj);
+
+        if (metaData && Array.isArray(metaData.rolls)) {
+          // Build local frame src cache so we don't re-download frames already on device
+          const localSrcMap = new Map();
+          rolls.forEach(lr => (lr.frames || []).forEach(lf => {
+            if (lf.id && lf.src) localSrcMap.set(lf.id, lf.src);
+          }));
+
+          let totalFrames = 0;
+          metaData.rolls.forEach(mr => totalFrames += (mr.frames || []).length);
+          let doneFrames = 0;
+
+          for (const mr of metaData.rolls) {
+            const fullFrames = [];
+            for (const mf of (mr.frames || [])) {
+              doneFrames++;
+              let src = localSrcMap.get(mf.id) || '';
+              if (!src) {
+                statusEl.textContent = `正在恢复照片 ${doneFrames}/${totalFrames}...`;
+                const fObj = await ghGetRawJson(repo, token, `frames/${mr.id}/${mf.id}.json`);
+                if (fObj && fObj.src) src = fObj.src;
+              }
+              if (src) {
+                fullFrames.push({ id: mf.id, src, location: mf.location || '', mood: mf.mood || '' });
+              }
+            }
+            restoredRolls.push({ ...mr, frames: fullFrames });
           }
         } else {
-          // Fallback to legacy single file if present
-          const legacy = await ghGetRawJson(repo, token, GH_LEGACY_PATH);
-          if (Array.isArray(legacy)) restoredRolls = legacy;
+          // Fallback to per-roll or legacy single-file backup
+          const indexData = await ghGetRawJson(repo, token, GH_INDEX_PATH);
+          if (indexData && Array.isArray(indexData.rollIds)) {
+            for (let i = 0; i < indexData.rollIds.length; i++) {
+              statusEl.textContent = `正在恢复第 ${i + 1}/${indexData.rollIds.length} 卷...`;
+              const rollObj = await ghGetRawJson(repo, token, `rolls/${indexData.rollIds[i]}.json`);
+              if (rollObj && rollObj.id) restoredRolls.push(rollObj);
+            }
+          } else {
+            const legacy = await ghGetRawJson(repo, token, GH_LEGACY_PATH);
+            if (Array.isArray(legacy)) restoredRolls = legacy;
+          }
         }
 
         if (restoredRolls.length === 0) {
