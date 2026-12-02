@@ -604,6 +604,19 @@
       return p;
     }
 
+    function releaseRollSessionCache(roll) {
+      if (!roll || !roll.frames) return;
+      roll.frames.forEach(f => {
+        if (!f.src) {
+          sessionFrameCache.delete(f.id);
+          document.querySelectorAll(`img[data-frame-id="${f.id}"]`).forEach(imgEl => {
+            imgEl.removeAttribute('src');
+            imgEl.classList.add('opacity-0');
+          });
+        }
+      });
+    }
+
     function queueVisibleCloudFrames(rollId, visibleCount) {
       const r = rolls.find(x => x.id === rollId);
       if (!r || !r.frames || visibleCount <= 0) return;
@@ -932,6 +945,7 @@
             innerEl.style.transform = '';
             stripEl.classList.remove('strip-expanded');
             stripEl.classList.add('strip-collapsed');
+            releaseRollSessionCache(r);
           } else {
             slots.forEach((slot, idx) => {
               slot.classList.toggle('hidden', idx >= r.visibleFrames);
