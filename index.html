@@ -146,6 +146,33 @@
     .canister-gesture-zone:active {
       cursor: grabbing;
     }
+    .nav-pill-btn {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .nav-pill-hidden {
+      transform: scale(0.6);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .nav-bar-shell {
+      transition: max-width 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      transform-origin: right center;
+      overflow: hidden;
+    }
+    .nav-bar-collapsed {
+      max-width: 0px;
+      transform: translateX(18px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      border-width: 0px !important;
+      padding: 0px !important;
+    }
+    .nav-bar-open {
+      max-width: 340px;
+      transform: translateX(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-20">
@@ -195,7 +222,7 @@
     <div class="mb-4 flex items-center justify-between px-1">
       <div>
         <h2 class="text-sm font-bold text-stone-100 sm:text-base">胶卷统计</h2>
-        <p class="text-[11px] text-zinc-400">按拍摄卷数从高到低排列（已自动排除 LVEMBY 日常卷）</p>
+        <p class="text-[11px] text-zinc-400">按拍摄卷数从高到低排列</p>
       </div>
     </div>
 
@@ -222,7 +249,7 @@
     <div class="mb-4 flex items-center justify-between px-1">
       <div>
         <h2 class="text-sm font-bold text-stone-100 sm:text-base">胶卷与冲洗总价</h2>
-        <p class="text-[11px] text-zinc-400">统计所有已拍胶卷及冲洗费用（已自动排除 LVEMBY 日常卷）</p>
+        <p class="text-[11px] text-zinc-400">统计所有已拍胶卷及冲洗费用</p>
       </div>
     </div>
 
@@ -241,12 +268,12 @@
   <!-- Collapsible Bottom-Right Navigation Bar -->
   <div id="bottom-nav-wrap" class="fixed bottom-4 right-4 z-30 flex items-center justify-end">
     <!-- Collapsed Pill Button (Bottom-Right Corner) -->
-    <button id="nav-expand-btn" type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/90 text-amber-400 shadow-2xl backdrop-blur-md transition hover:scale-105 active:scale-95" title="展开导航栏">
+    <button id="nav-expand-btn" type="button" class="nav-pill-btn absolute right-0 flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/90 text-amber-400 shadow-2xl backdrop-blur-md hover:scale-105 active:scale-95" title="展开导航栏">
       <i data-lucide="compass" class="h-5 w-5"></i>
     </button>
 
     <!-- Expanded Bottom Navigation Bar -->
-    <div id="nav-bar-expanded" class="hidden items-center gap-1 rounded-2xl border border-zinc-700/90 bg-zinc-900/95 p-1.5 shadow-2xl backdrop-blur-md">
+    <div id="nav-bar-expanded" class="nav-bar-shell nav-bar-collapsed flex items-center gap-1 whitespace-nowrap rounded-2xl border border-zinc-700/90 bg-zinc-900/95 p-1.5 shadow-2xl backdrop-blur-md">
       <button id="nav-tab-rolls" type="button" class="flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-zinc-950 transition">
         <i data-lucide="film" class="h-4 w-4"></i>
         <span>胶卷柜</span>
@@ -509,7 +536,7 @@
         items: [
           { key: 'kodak_200', label: 'Kodak 200', model: 'KODAK COLOR 200', iso: 'ISO 200 · C-41', base: 'classic' },
           { key: 'kodak_400', label: 'Kodak 400', model: 'KODAK COLOR 400', iso: 'ISO 400 · C-41', base: 'classic' },
-          { key: '5219', label: 'Vision3 5219', model: 'KODAK VISION3 500T 5219', iso: 'ISO 500 · ECN-2', base: '5219' }
+          { key: '5219', label: 'Vision3 5219', model: 'KODAK VISION3 500T 5219', iso: 'ISO 500 · C-41 (AHU)', base: '5219' }
         ]
       },
       {
@@ -567,7 +594,7 @@
         preset: '5219',
         model: 'KODAK VISION3 500T 5219',
         developDate: '2026-11-20',
-        isoSpec: 'ISO 500 · ECN-2 · 电影卷',
+        isoSpec: 'ISO 500 · C-41 (AHU)',
         edgeLabel: 'KODAK 5219 · EJ KEYKODE',
         canisterImg: KODAK_5219_CANISTER_IMG,
         isExpanded: false,
@@ -2101,7 +2128,7 @@
       if (sorted.length === 0) {
         listEl.innerHTML = `
           <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 py-12 text-center text-xs text-zinc-500">
-            暂无可统计的胶卷（LVEMBY 日常卷不计入统计）
+            暂无可统计的胶卷
           </div>
         `;
         return;
@@ -2151,7 +2178,7 @@
       if (sorted.length === 0) {
         listEl.innerHTML = `
           <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 py-12 text-center text-xs text-zinc-500">
-            暂无可计算花费的胶卷（LVEMBY 日常卷不计入统计）
+            暂无可计算花费的胶卷
           </div>
         `;
         return;
@@ -2215,17 +2242,17 @@
     }
 
     document.getElementById('nav-expand-btn').addEventListener('click', () => {
-      document.getElementById('nav-expand-btn').classList.add('hidden');
+      document.getElementById('nav-expand-btn').classList.add('nav-pill-hidden');
       const bar = document.getElementById('nav-bar-expanded');
-      bar.classList.remove('hidden');
-      bar.classList.add('flex');
+      bar.classList.remove('nav-bar-collapsed');
+      bar.classList.add('nav-bar-open');
     });
 
     document.getElementById('nav-collapse-btn').addEventListener('click', () => {
       const bar = document.getElementById('nav-bar-expanded');
-      bar.classList.add('hidden');
-      bar.classList.remove('flex');
-      document.getElementById('nav-expand-btn').classList.remove('hidden');
+      bar.classList.remove('nav-bar-open');
+      bar.classList.add('nav-bar-collapsed');
+      document.getElementById('nav-expand-btn').classList.remove('nav-pill-hidden');
     });
 
     document.getElementById('nav-tab-rolls').addEventListener('click', () => switchPage('rolls'));
