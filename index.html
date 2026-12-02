@@ -251,16 +251,16 @@
   <!-- ==================== MODAL: FRAME LIGHTBOX (ZOOM + LOCATION + MOOD) ==================== -->
   <div id="frame-modal" class="fixed inset-0 z-50 hidden flex-col bg-black/95 backdrop-blur-md">
     <!-- Top bar -->
-    <div class="flex items-center justify-between border-b border-zinc-800/80 px-4 py-3">
-      <div class="flex items-center gap-2.5">
-        <span id="lb-frame-code" class="rounded-md bg-amber-500/20 px-2 py-0.5 font-mono-film text-xs font-bold text-amber-400">01A</span>
-        <span id="lb-roll-info" class="truncate text-xs font-medium text-zinc-300"></span>
+    <div class="flex items-center justify-between gap-2 border-b border-zinc-800/80 px-4 py-3">
+      <div class="flex min-w-0 flex-1 items-center gap-2">
+        <span id="lb-frame-code" class="shrink-0 rounded-md bg-amber-500/20 px-2 py-0.5 font-mono-film text-xs font-bold text-amber-400">01A</span>
+        <span id="lb-roll-info" class="min-w-0 flex-1 truncate text-xs font-medium text-zinc-300"></span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex shrink-0 items-center gap-1.5">
         <button id="lb-delete-btn" class="rounded-lg p-2 text-zinc-400 hover:bg-rose-500/20 hover:text-rose-400" title="删除这张底片">
           <i data-lucide="trash-2" class="h-4 w-4"></i>
         </button>
-        <button id="lb-close-btn" class="rounded-lg bg-zinc-800 p-2 text-zinc-200 hover:bg-zinc-700">
+        <button id="lb-close-btn" class="rounded-lg bg-zinc-800 p-2 text-zinc-200 hover:bg-zinc-700" title="退出大图">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
@@ -805,7 +805,7 @@
                 <button type="button" class="frame-thumb relative h-[60px] w-[90px] overflow-hidden rounded-[2px] bg-black shadow-md ring-1 ring-white/15 transition hover:ring-amber-400 focus:outline-none sm:h-[64px] sm:w-[96px]" data-roll-id="${roll.id}" data-frame-idx="${idx}">
                   ${getFrameSrc(frame)
                     ? `<img data-frame-id="${frame.id}" src="${getFrameSrc(frame)}" alt="底片 ${code}" class="h-full w-full object-cover transition-opacity duration-200" />`
-                    : `<img data-frame-id="${frame.id}" src="" alt="底片 ${code}" class="h-full w-full object-cover opacity-0 transition-opacity duration-200" /><span class="pointer-events-none absolute inset-0 flex items-center justify-center text-[9px] text-amber-300/75">云端</span>`
+                    : `<img data-frame-id="${frame.id}" src="" alt="底片 ${code}" class="h-full w-full object-cover opacity-0 transition-opacity duration-200" />`
                   }
                   ${hasNote ? `<span class="absolute bottom-0.5 left-0.5 inline-flex items-center gap-0.5 rounded bg-black/75 px-1 py-0.5 text-[8px] text-amber-300 backdrop-blur-xs"><i data-lucide="map-pin" class="h-2 w-2"></i>${frame.location ? frame.location : '已记'}</span>` : ''}
                 </button>
