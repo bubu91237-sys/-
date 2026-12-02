@@ -180,8 +180,8 @@
     </div>
   </header>
 
-  <!-- Main Vertical Rolls Feed -->
-  <main class="mx-auto w-full max-w-4xl flex-1 px-3 py-5 sm:px-5">
+  <!-- Main Page 1: Rolls Feed -->
+  <main id="page-rolls" class="mx-auto w-full max-w-4xl flex-1 px-3 py-5 sm:px-5">
     <div class="mb-3 flex items-center justify-between px-1">
       <span class="text-xs font-medium text-zinc-400">我的胶卷柜</span>
       <span id="roll-count-badge" class="shrink-0 whitespace-nowrap rounded-full bg-zinc-800 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">共 2 卷</span>
@@ -189,6 +189,81 @@
 
     <div id="rolls-list" class="space-y-6"></div>
   </main>
+
+  <!-- Page 2: Film Statistics -->
+  <main id="page-stats" class="mx-auto hidden w-full max-w-4xl flex-1 px-3 py-5 sm:px-5">
+    <div class="mb-4 flex items-center justify-between px-1">
+      <div>
+        <h2 class="text-sm font-bold text-stone-100 sm:text-base">胶卷统计</h2>
+        <p class="text-[11px] text-zinc-400">按拍摄卷数从高到低排列（已自动排除 LVEMBY 日常卷）</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2.5 mb-5">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3 text-center">
+        <div id="stat-total-rolls" class="text-xl font-bold text-amber-400">0</div>
+        <div class="mt-0.5 text-[11px] text-zinc-400">累计胶卷</div>
+      </div>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3 text-center">
+        <div id="stat-total-types" class="text-xl font-bold text-stone-100">0</div>
+        <div class="mt-0.5 text-[11px] text-zinc-400">胶卷种类</div>
+      </div>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3 text-center">
+        <div id="stat-total-frames" class="text-xl font-bold text-indigo-400">0</div>
+        <div class="mt-0.5 text-[11px] text-zinc-400">已记录张数</div>
+      </div>
+    </div>
+
+    <div id="stats-list" class="space-y-3"></div>
+  </main>
+
+  <!-- Page 3: Film + Developing Cost Calculator -->
+  <main id="page-cost" class="mx-auto hidden w-full max-w-4xl flex-1 px-3 py-5 sm:px-5">
+    <div class="mb-4 flex items-center justify-between px-1">
+      <div>
+        <h2 class="text-sm font-bold text-stone-100 sm:text-base">胶卷与冲洗总价</h2>
+        <p class="text-[11px] text-zinc-400">统计所有已拍胶卷及冲洗费用（已自动排除 LVEMBY 日常卷）</p>
+      </div>
+    </div>
+
+    <div class="mb-5 rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/50 via-zinc-900 to-zinc-900 p-5 shadow-lg">
+      <div class="text-xs font-medium text-emerald-300/80">胶卷 + 冲洗累计总花费</div>
+      <div class="mt-1.5 flex items-baseline gap-2">
+        <span id="cost-grand-total" class="text-4xl font-bold tracking-tight text-emerald-400">¥0</span>
+        <span id="cost-rolls-summary" class="text-xs text-zinc-400">共 0 卷</span>
+      </div>
+      <p class="mt-2 text-[11px] text-zinc-400">默认蓝凤凰 / 5219 每卷（含冲洗）¥80，可随时在下方修改各型号单价。</p>
+    </div>
+
+    <div id="cost-list" class="space-y-3"></div>
+  </main>
+
+  <!-- Collapsible Bottom-Right Navigation Bar -->
+  <div id="bottom-nav-wrap" class="fixed bottom-4 right-4 z-30 flex items-center justify-end">
+    <!-- Collapsed Pill Button (Bottom-Right Corner) -->
+    <button id="nav-expand-btn" type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/90 text-amber-400 shadow-2xl backdrop-blur-md transition hover:scale-105 active:scale-95" title="展开导航栏">
+      <i data-lucide="compass" class="h-5 w-5"></i>
+    </button>
+
+    <!-- Expanded Bottom Navigation Bar -->
+    <div id="nav-bar-expanded" class="hidden items-center gap-1 rounded-2xl border border-zinc-700/90 bg-zinc-900/95 p-1.5 shadow-2xl backdrop-blur-md">
+      <button id="nav-tab-rolls" type="button" class="flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-zinc-950 transition">
+        <i data-lucide="film" class="h-4 w-4"></i>
+        <span>胶卷柜</span>
+      </button>
+      <button id="nav-tab-stats" type="button" class="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition">
+        <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
+        <span>统计</span>
+      </button>
+      <button id="nav-tab-cost" type="button" class="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition">
+        <i data-lucide="wallet" class="h-4 w-4"></i>
+        <span>花费</span>
+      </button>
+      <button id="nav-collapse-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-xl text-zinc-400 hover:bg-zinc-800 hover:text-white" title="收起导航栏">
+        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+      </button>
+    </div>
+  </div>
 
   <!-- Hidden File Input for Adding Photos to a Roll -->
   <input id="frame-upload-input" type="file" accept="image/*" multiple class="hidden" />
@@ -1192,6 +1267,8 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       queueVisibleCloudFrames(roll.id, roll.frames.length);
+      if (activePage === 'stats') renderStats();
+      if (activePage === 'cost') renderCostPage();
       lucide.createIcons();
     }
 
@@ -1948,6 +2025,212 @@
         showToast('备份文件格式有误，无法导入');
       }
     });
+
+    // ==================== COLLAPSIBLE BOTTOM NAV & STATS PAGE ====================
+    let activePage = 'rolls';
+
+    const DEFAULT_ROLL_PRICES = {
+      phoenix: 80,
+      phoenix_1: 80,
+      '5219': 80
+    };
+
+    function getSavedPrices() {
+      try {
+        const raw = localStorage.getItem('darkroom_roll_prices');
+        return raw ? { ...DEFAULT_ROLL_PRICES, ...JSON.parse(raw) } : { ...DEFAULT_ROLL_PRICES };
+      } catch (e) {
+        return { ...DEFAULT_ROLL_PRICES };
+      }
+    }
+
+    function saveRollPrice(key, price) {
+      try {
+        const prices = getSavedPrices();
+        prices[key] = price;
+        localStorage.setItem('darkroom_roll_prices', JSON.stringify(prices));
+      } catch (e) {}
+    }
+
+    function getAggregatedFilmGroups() {
+      const countsMap = new Map();
+      const prices = getSavedPrices();
+      let totalRolls = 0;
+      let totalFrames = 0;
+
+      rolls.forEach(r => {
+        if (r.preset === 'lvemby_203' || (r.model && r.model.toUpperCase().includes('LVEMBY'))) {
+          return;
+        }
+        totalRolls += 1;
+        const fCount = (r.frames || []).length;
+        totalFrames += fCount;
+
+        const presetInfo = r.preset && r.preset !== 'custom' ? findPresetItem(r.preset) : null;
+        const key = presetInfo ? presetInfo.key : (r.model || '未命名胶卷').trim();
+        const displayName = presetInfo ? presetInfo.label : (r.model || '未命名胶卷').trim();
+        const subName = presetInfo ? presetInfo.model : (r.isoSpec || '');
+        const thumb = (presetInfo && CANISTER_IMGS[presetInfo.key]) || r.canisterImg || '';
+
+        if (!countsMap.has(key)) {
+          const unitPrice = Number(prices[key] !== undefined ? prices[key] : 0);
+          countsMap.set(key, { key, displayName, subName, thumb, rollsCount: 0, framesCount: 0, unitPrice });
+        }
+        const entry = countsMap.get(key);
+        entry.rollsCount += 1;
+        entry.framesCount += fCount;
+        if (!entry.thumb && thumb) entry.thumb = thumb;
+      });
+
+      const sorted = Array.from(countsMap.values()).sort((a, b) => {
+        if (b.rollsCount !== a.rollsCount) return b.rollsCount - a.rollsCount;
+        return b.framesCount - a.framesCount;
+      });
+
+      return { sorted, totalRolls, totalFrames };
+    }
+
+    function renderStats() {
+      const { sorted, totalRolls, totalFrames } = getAggregatedFilmGroups();
+
+      document.getElementById('stat-total-rolls').textContent = totalRolls;
+      document.getElementById('stat-total-types').textContent = sorted.length;
+      document.getElementById('stat-total-frames').textContent = totalFrames;
+
+      const listEl = document.getElementById('stats-list');
+      if (sorted.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 py-12 text-center text-xs text-zinc-500">
+            暂无可统计的胶卷（LVEMBY 日常卷不计入统计）
+          </div>
+        `;
+        return;
+      }
+
+      const maxRolls = sorted[0].rollsCount || 1;
+      listEl.innerHTML = sorted.map((item, idx) => {
+        const pct = Math.max(12, Math.round((item.rollsCount / maxRolls) * 100));
+        return `
+          <div class="flex items-center gap-3 rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-3 shadow-sm">
+            <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${idx === 0 ? 'bg-amber-500 text-zinc-950 font-bold' : 'bg-zinc-800 text-zinc-400 font-semibold'} text-xs">
+              ${idx + 1}
+            </div>
+            ${item.thumb
+              ? `<img src="${item.thumb}" alt="${item.displayName}" class="h-12 w-8 shrink-0 rounded bg-black object-contain ring-1 ring-white/10" />`
+              : `<div class="flex h-12 w-8 shrink-0 items-center justify-center rounded bg-zinc-800 text-[9px] text-zinc-400">FILM</div>`
+            }
+            <div class="min-w-0 flex-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="truncate text-sm font-bold text-stone-100">${item.displayName}</span>
+                <span class="shrink-0 text-sm font-bold text-amber-400">${item.rollsCount} 卷</span>
+              </div>
+              <div class="mt-0.5 flex items-center justify-between text-[11px] text-zinc-400">
+                <span class="truncate">${item.subName || ''}</span>
+                <span class="shrink-0">${item.framesCount} 张照片</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+                <div class="h-full rounded-full bg-amber-500 transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCostPage() {
+      const { sorted, totalRolls } = getAggregatedFilmGroups();
+      let totalCost = 0;
+      sorted.forEach(item => {
+        totalCost += item.rollsCount * (Number(item.unitPrice) || 0);
+      });
+
+      document.getElementById('cost-grand-total').textContent = `¥${totalCost}`;
+      document.getElementById('cost-rolls-summary').textContent = `共 ${totalRolls} 卷（含冲洗）`;
+
+      const listEl = document.getElementById('cost-list');
+      if (sorted.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 py-12 text-center text-xs text-zinc-500">
+            暂无可计算花费的胶卷（LVEMBY 日常卷不计入统计）
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = sorted.map(item => {
+        const subTotal = item.rollsCount * (Number(item.unitPrice) || 0);
+        return `
+          <div class="flex items-center gap-3 rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-3 shadow-sm">
+            ${item.thumb
+              ? `<img src="${item.thumb}" alt="${item.displayName}" class="h-12 w-8 shrink-0 rounded bg-black object-contain ring-1 ring-white/10" />`
+              : `<div class="flex h-12 w-8 shrink-0 items-center justify-center rounded bg-zinc-800 text-[9px] text-zinc-400">FILM</div>`
+            }
+            <div class="min-w-0 flex-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="truncate text-sm font-bold text-stone-100">${item.displayName}</span>
+                <span class="shrink-0 text-sm font-bold text-emerald-400">¥${subTotal}</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between gap-2 text-xs text-zinc-400">
+                <span>${item.rollsCount} 卷</span>
+                <div class="flex items-center gap-1.5">
+                  <span>单卷+冲洗 ¥</span>
+                  <input type="number" min="0" step="1" value="${item.unitPrice}" data-price-key="${item.key}" class="cost-price-input w-16 rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1 text-center text-xs font-semibold text-emerald-300 focus:border-emerald-500 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.cost-price-input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const val = Math.max(0, Number(e.target.value) || 0);
+          saveRollPrice(e.target.dataset.priceKey, val);
+          renderCostPage();
+        });
+      });
+    }
+
+    function switchPage(page) {
+      activePage = page;
+      document.getElementById('page-rolls').classList.toggle('hidden', page !== 'rolls');
+      document.getElementById('page-stats').classList.toggle('hidden', page !== 'stats');
+      document.getElementById('page-cost').classList.toggle('hidden', page !== 'cost');
+
+      const tabs = [
+        { id: 'nav-tab-rolls', key: 'rolls' },
+        { id: 'nav-tab-stats', key: 'stats' },
+        { id: 'nav-tab-cost', key: 'cost' }
+      ];
+      tabs.forEach(t => {
+        const el = document.getElementById(t.id);
+        const isActive = t.key === page;
+        el.className = isActive
+          ? 'flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-zinc-950 transition'
+          : 'flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition';
+      });
+
+      if (page === 'stats') renderStats();
+      if (page === 'cost') renderCostPage();
+    }
+
+    document.getElementById('nav-expand-btn').addEventListener('click', () => {
+      document.getElementById('nav-expand-btn').classList.add('hidden');
+      const bar = document.getElementById('nav-bar-expanded');
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+    });
+
+    document.getElementById('nav-collapse-btn').addEventListener('click', () => {
+      const bar = document.getElementById('nav-bar-expanded');
+      bar.classList.add('hidden');
+      bar.classList.remove('flex');
+      document.getElementById('nav-expand-btn').classList.remove('hidden');
+    });
+
+    document.getElementById('nav-tab-rolls').addEventListener('click', () => switchPage('rolls'));
+    document.getElementById('nav-tab-stats').addEventListener('click', () => switchPage('stats'));
+    document.getElementById('nav-tab-cost').addEventListener('click', () => switchPage('cost'));
 
     // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', async () => {
