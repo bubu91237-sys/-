@@ -1,2 +1,5 @@
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request)));
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', (e) => {
+  e.respondWith(e.request.mode === 'navigate' ? fetch(e.request, { cache: 'no-store' }) : fetch(e.request));
+});
