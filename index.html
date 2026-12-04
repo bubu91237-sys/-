@@ -927,9 +927,9 @@
           framesHtml += `
             <div class="film-frame-slot group relative flex shrink-0 flex-col items-center">
               <div class="sprocket-row w-full justify-between !px-1 !py-[2px]">${slotSprockets}</div>
-              <div class="flex w-full items-center justify-between px-1 font-mono-film text-[6px] leading-none tracking-tight text-amber-200/65">
-                <span class="truncate max-w-[74px]">${topEdgeBrand}</span>
-                <span class="opacity-60">${idx % 2 === 0 ? '4188-12' : ''}</span>
+              <div class="flex h-[8px] w-full items-center justify-between px-1 font-mono-film text-[6px] leading-none tracking-tight text-amber-200/65">
+                <span class="truncate max-w-[76px]">${idx % 2 === 0 ? topEdgeBrand : ''}</span>
+                <span class="opacity-65">${idx % 3 === 2 ? '4188-12' : ''}</span>
               </div>
               <div class="px-1 py-[2px]">
                 <button type="button" class="frame-thumb relative h-[60px] w-[90px] overflow-hidden rounded-[2px] bg-black shadow-md ring-1 ring-white/15 transition hover:ring-amber-400 focus:outline-none sm:h-[64px] sm:w-[96px]" data-roll-id="${roll.id}" data-frame-idx="${idx}">
@@ -960,9 +960,9 @@
           framesHtml += `
             <div class="film-frame-slot flex shrink-0 flex-col items-center">
               <div class="sprocket-row w-full justify-between !px-1 !py-[2px]">${slotSprockets}</div>
-              <div class="flex w-full items-center justify-between px-1 font-mono-film text-[6px] leading-none tracking-tight text-amber-200/45">
-                <span class="truncate max-w-[74px]">${topEdgeBrand}</span>
-                <span class="opacity-50">${(frameCount + s) % 2 === 0 ? '4188-12' : ''}</span>
+              <div class="flex h-[8px] w-full items-center justify-between px-1 font-mono-film text-[6px] leading-none tracking-tight text-amber-200/45">
+                <span class="truncate max-w-[76px]">${(frameCount + s) % 2 === 0 ? topEdgeBrand : ''}</span>
+                <span class="opacity-55">${(frameCount + s) % 3 === 2 ? '4188-12' : ''}</span>
               </div>
               <div class="px-1 py-[2px]">
                 <button type="button" class="add-frame-btn flex h-[60px] w-[90px] flex-col items-center justify-center gap-0.5 rounded-[2px] border border-dashed border-amber-200/25 bg-black/35 text-amber-100/70 transition hover:border-amber-400 hover:bg-black/55 hover:text-amber-300 sm:h-[64px] sm:w-[96px]" data-roll-id="${roll.id}">
