@@ -180,6 +180,18 @@
       opacity: 0;
       pointer-events: none;
     }
+    .cs-modal-shell {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      will-change: transform, opacity;
+    }
+    .cs-modal-closed {
+      transform: scale(0.94) translateY(18px);
+      opacity: 0;
+    }
+    .cs-modal-open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
     .nav-bar-open {
       clip-path: inset(0 0 0 0 round 16px);
       opacity: 1;
@@ -196,12 +208,7 @@
   <!-- Top Bar (Material 3 Expressive) -->
   <header class="sticky top-0 z-30 bg-[#131316]/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5">
-      <div class="flex items-center gap-2.5">
-        <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#252834] text-[#A8C7FA]">
-          <i data-lucide="film" class="h-5 w-5"></i>
-        </div>
-        <h1 class="text-xl font-bold tracking-tight text-[#E3E3E8]">OnlyFilm</h1>
-      </div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#E3E3E8] sm:text-[26px]">OnlyFilm</h1>
 
       <div class="flex items-center gap-2">
         <button id="backup-btn" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#252834] text-[#C4C7D0] transition hover:bg-[#303443]" title="云端同步与备份">
@@ -225,49 +232,51 @@
     <div id="rolls-list" class="space-y-6"></div>
   </main>
 
-  <!-- Page 2: Film Statistics -->
+  <!-- Page 2: Film Statistics (Material 3 Expressive) -->
   <main id="page-stats" class="mx-auto hidden w-full max-w-4xl flex-1 px-3 py-5 sm:px-5">
     <div class="mb-4 flex items-center justify-between px-1">
       <div>
-        <h2 class="text-sm font-bold text-stone-100 sm:text-base">胶卷统计</h2>
-        <p class="text-[11px] text-zinc-400">按拍摄卷数从高到低排列</p>
+        <h2 class="text-base font-bold text-[#E3E3E8] sm:text-lg">胶卷统计</h2>
+        <p class="text-[11px] text-[#9EA2B0]">按拍摄卷数从高到低排列</p>
       </div>
     </div>
 
     <div class="grid grid-cols-3 gap-2.5 mb-5">
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3 text-center">
-        <div id="stat-total-rolls" class="text-xl font-bold text-amber-400">0</div>
-        <div class="mt-0.5 text-[11px] text-zinc-400">累计胶卷</div>
+      <div class="rounded-[24px] border border-white/[0.06] bg-[#1C1D22] p-3.5 text-center shadow-sm">
+        <div id="stat-total-rolls" class="text-xl font-bold text-[#F5B841]">0</div>
+        <div class="mt-0.5 text-[11px] text-[#9EA2B0]">累计胶卷</div>
       </div>
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3 text-center">
-        <div id="stat-total-types" class="text-xl font-bold text-stone-100">0</div>
-        <div class="mt-0.5 text-[11px] text-zinc-400">胶卷种类</div>
+      <div class="rounded-[24px] border border-white/[0.06] bg-[#1C1D22] p-3.5 text-center shadow-sm">
+        <div id="stat-total-types" class="text-xl font-bold text-[#E3E3E8]">0</div>
+        <div class="mt-0.5 text-[11px] text-[#9EA2B0]">胶卷种类</div>
       </div>
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3 text-center">
-        <div id="stat-total-frames" class="text-xl font-bold text-indigo-400">0</div>
-        <div class="mt-0.5 text-[11px] text-zinc-400">已记录张数</div>
+      <div class="rounded-[24px] border border-white/[0.06] bg-[#1C1D22] p-3.5 text-center shadow-sm">
+        <div id="stat-total-frames" class="text-xl font-bold text-[#A8C7FA]">0</div>
+        <div class="mt-0.5 text-[11px] text-[#9EA2B0]">已记录张数</div>
       </div>
     </div>
 
     <div id="stats-list" class="space-y-3"></div>
   </main>
 
-  <!-- Page 3: Film + Developing Cost Calculator -->
+  <!-- Page 3: Film + Developing Cost Calculator (Material 3 Expressive) -->
   <main id="page-cost" class="mx-auto hidden w-full max-w-4xl flex-1 px-3 py-5 sm:px-5">
     <div class="mb-4 flex items-center justify-between px-1">
       <div>
-        <h2 class="text-sm font-bold text-stone-100 sm:text-base">胶卷与冲洗总价</h2>
-        <p class="text-[11px] text-zinc-400">统计所有已拍胶卷及冲洗费用</p>
+        <h2 class="text-base font-bold text-[#E3E3E8] sm:text-lg">胶卷与冲洗总价</h2>
+        <p class="text-[11px] text-[#9EA2B0]">统计所有已拍胶卷及冲洗费用</p>
       </div>
     </div>
 
-    <div class="mb-5 rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/50 via-zinc-900 to-zinc-900 p-5 shadow-lg">
-      <div class="text-xs font-medium text-emerald-300/80">胶卷 + 冲洗累计总花费</div>
-      <div class="mt-1.5 flex items-baseline gap-2">
-        <span id="cost-grand-total" class="text-4xl font-bold tracking-tight text-emerald-400">¥0</span>
-        <span id="cost-rolls-summary" class="text-xs text-zinc-400">共 0 卷</span>
+    <div class="mb-5 rounded-[24px] border border-white/[0.06] bg-[#1C1D22] p-5 shadow-md">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-medium text-[#A8C7FA]">胶卷 + 冲洗累计总花费</span>
+        <span id="cost-rolls-summary" class="rounded-full bg-[#252834] px-2.5 py-0.5 text-[11px] font-medium text-[#C4C7D0]">共 0 卷</span>
       </div>
-      <p class="mt-2 text-[11px] text-zinc-400">默认蓝凤凰 / 5219 每卷（含冲洗）¥80，可随时在下方修改各型号单价。</p>
+      <div class="mt-2 flex items-baseline gap-2">
+        <span id="cost-grand-total" class="text-4xl font-bold tracking-tight text-[#F5B841]">¥0</span>
+      </div>
+      <p class="mt-2 text-[11px] text-[#9EA2B0]">默认蓝凤凰 / 5219 每卷（含冲洗）¥80，可随时在下方修改各型号单价。</p>
     </div>
 
     <div id="cost-list" class="space-y-3"></div>
@@ -306,7 +315,7 @@
 
   <!-- ==================== MODAL: NEW / EDIT ROLL ==================== -->
   <div id="roll-modal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/75 p-0 backdrop-blur-xs sm:items-center sm:p-4">
-    <div class="w-full max-w-md rounded-t-3xl border border-zinc-800 bg-zinc-900 p-5 shadow-2xl sm:rounded-3xl">
+    <div class="w-full max-w-md rounded-t-[28px] border border-white/[0.08] bg-[#1C1D22] p-5 shadow-2xl sm:rounded-[28px]">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <h2 id="roll-modal-title" class="text-base font-bold text-stone-100">装入新胶卷</h2>
         <button id="close-roll-modal" class="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white">
@@ -409,10 +418,10 @@
   </div>
 
   <!-- ==================== SECONDARY VIEW: CONTACT SHEET (全览) ==================== -->
-  <div id="contact-sheet-view" class="fixed inset-0 z-40 hidden flex-col bg-[#09090B] text-stone-100 overflow-hidden">
-    <div class="shrink-0 flex items-center justify-between border-b border-zinc-800 bg-[#09090B]/95 px-3 py-2 sm:px-5">
+  <div id="contact-sheet-view" class="cs-modal-shell cs-modal-closed fixed inset-0 z-40 hidden flex-col bg-[#131316] text-[#E3E3E8] overflow-hidden">
+    <div class="shrink-0 flex items-center justify-between border-b border-white/[0.06] bg-[#131316]/95 px-3 py-2.5 sm:px-5">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="cs-back-btn" type="button" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs font-semibold text-stone-200 hover:bg-zinc-800">
+        <button id="cs-back-btn" type="button" class="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#252834] px-3 py-1.5 text-xs font-semibold text-[#E3E3E8] hover:bg-[#303443]">
           <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
           <span>返回</span>
         </button>
@@ -425,13 +434,13 @@
     </div>
 
     <div class="mx-auto flex w-full max-w-6xl flex-1 items-center justify-center overflow-hidden p-1.5 sm:p-2.5">
-      <div id="cs-sheet-container" class="flex h-full w-full flex-col justify-between gap-1 rounded-xl border border-zinc-800/80 bg-[#111112] p-1.5 sm:p-2.5"></div>
+      <div id="cs-sheet-container" class="flex h-full w-full flex-col justify-between gap-1 rounded-[24px] border border-white/[0.06] bg-[#1C1D22] p-2 sm:p-3"></div>
     </div>
   </div>
 
   <!-- ==================== MODAL: BACKUP & GITHUB CLOUD ==================== -->
   <div id="backup-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
-    <div class="w-full max-w-md rounded-3xl border border-zinc-800 bg-zinc-900 p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div class="w-full max-w-md rounded-[28px] border border-white/[0.08] bg-[#1C1D22] p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <h2 class="text-base font-bold text-stone-100">云端同步与本地备份</h2>
         <button id="close-backup-modal" class="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800">
@@ -894,7 +903,7 @@
       const H = 16;
       const midY = 8;
       const amp = 2.4;
-      const period = 20;
+      const period = 36;
       const ratio = Math.max(0, Math.min(1, currentCount / Math.max(1, totalCount)));
       const padX = 4;
       const usableW = W - padX * 2;
@@ -1675,13 +1684,21 @@
       const view = document.getElementById('contact-sheet-view');
       view.classList.remove('hidden');
       view.classList.add('flex');
+      requestAnimationFrame(() => {
+        view.classList.remove('cs-modal-closed');
+        view.classList.add('cs-modal-open');
+      });
       lucide.createIcons();
     }
 
     document.getElementById('cs-back-btn').addEventListener('click', () => {
       const view = document.getElementById('contact-sheet-view');
-      view.classList.add('hidden');
-      view.classList.remove('flex');
+      view.classList.remove('cs-modal-open');
+      view.classList.add('cs-modal-closed');
+      setTimeout(() => {
+        view.classList.add('hidden');
+        view.classList.remove('flex');
+      }, 280);
     });
 
     // ==================== GITHUB PRIVATE CLOUD SYNC (INCREMENTAL PER-PHOTO + RESUMABLE) ====================
@@ -2205,8 +2222,8 @@
       listEl.innerHTML = sorted.map((item, idx) => {
         const pct = Math.max(12, Math.round((item.rollsCount / maxRolls) * 100));
         return `
-          <div class="flex items-center gap-3 rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-3 shadow-sm">
-            <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${idx === 0 ? 'bg-amber-500 text-zinc-950 font-bold' : 'bg-zinc-800 text-zinc-400 font-semibold'} text-xs">
+          <div class="flex items-center gap-3 rounded-[24px] border border-white/[0.06] bg-[#1C1D22] p-3.5 shadow-sm">
+            <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${idx === 0 ? 'bg-[#F5B841] text-[#1F1600] font-bold' : 'bg-zinc-800 text-zinc-400 font-semibold'} text-xs">
               ${idx + 1}
             </div>
             ${item.thumb
@@ -2216,14 +2233,14 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-baseline justify-between gap-2">
                 <span class="truncate text-sm font-bold text-stone-100">${item.displayName}</span>
-                <span class="shrink-0 text-sm font-bold text-amber-400">${item.rollsCount} 卷</span>
+                <span class="shrink-0 rounded-full bg-[#252834] px-2.5 py-0.5 text-xs font-bold text-[#A8C7FA]">${item.rollsCount} 卷</span>
               </div>
               <div class="mt-0.5 flex items-center justify-between text-[11px] text-zinc-400">
                 <span class="truncate">${item.subName || ''}</span>
                 <span class="shrink-0">${item.framesCount} 张照片</span>
               </div>
               <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                <div class="h-full rounded-full bg-amber-500 transition-all duration-300" style="width: ${pct}%"></div>
+                <div class="h-full rounded-full bg-[#A8C7FA] transition-all duration-300" style="width: ${pct}%"></div>
               </div>
             </div>
           </div>
@@ -2254,7 +2271,7 @@
       listEl.innerHTML = sorted.map(item => {
         const subTotal = item.rollsCount * (Number(item.unitPrice) || 0);
         return `
-          <div class="flex items-center gap-3 rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-3 shadow-sm">
+          <div class="flex items-center gap-3 rounded-[24px] border border-white/[0.06] bg-[#1C1D22] p-3.5 shadow-sm">
             ${item.thumb
               ? `<img src="${item.thumb}" alt="${item.displayName}" class="h-12 w-8 shrink-0 rounded bg-black object-contain ring-1 ring-white/10" />`
               : `<div class="flex h-12 w-8 shrink-0 items-center justify-center rounded bg-zinc-800 text-[9px] text-zinc-400">FILM</div>`
@@ -2262,7 +2279,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-baseline justify-between gap-2">
                 <span class="truncate text-sm font-bold text-stone-100">${item.displayName}</span>
-                <span class="shrink-0 text-sm font-bold text-emerald-400">¥${subTotal}</span>
+                <span class="shrink-0 rounded-full bg-[#2E291C] px-2.5 py-0.5 text-xs font-bold text-[#F5B841]">¥${subTotal}</span>
               </div>
               <div class="mt-1.5 flex items-center justify-between gap-2 text-xs text-zinc-400">
                 <span>${item.rollsCount} 卷</span>
