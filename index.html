@@ -6,12 +6,12 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="theme-color" content="#141413" />
-  <meta name="msapplication-navbutton-color" content="#141413" />
+  <meta name="theme-color" content="#131316" />
+  <meta name="msapplication-navbutton-color" content="#131316" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
-  <title>暗房手记</title>
+  <title>OnlyFilm</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
   <style>
     html, body {
       color-scheme: dark;
-      background-color: #141413;
+      background-color: #131316;
     }
     body {
       font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -71,7 +71,7 @@
       width: 8px;
       height: 5.5px;
       border-radius: 1.5px;
-      background-color: #141413;
+      background-color: #131316;
       box-shadow: inset 0 1px 2px rgba(0,0,0,0.85), 0 0.5px 0 rgba(255,255,255,0.12);
       flex-shrink: 0;
     }
@@ -193,25 +193,21 @@
     <span id="toast-msg"></span>
   </div>
 
-  <!-- Top Bar -->
-  <header class="sticky top-0 z-30 border-b border-zinc-800/90 bg-[#141413]/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
+  <!-- Top Bar (Material 3 Expressive) -->
+  <header class="sticky top-0 z-30 bg-[#131316]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5">
       <div class="flex items-center gap-2.5">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/30">
+        <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#252834] text-[#A8C7FA]">
           <i data-lucide="film" class="h-5 w-5"></i>
         </div>
-        <div>
-          <h1 class="text-base font-bold tracking-tight text-stone-100">暗房手记</h1>
-          <p class="text-[11px] text-zinc-400">胶卷拉片 · 底片故事记录</p>
-        </div>
+        <h1 class="text-xl font-bold tracking-tight text-[#E3E3E8]">OnlyFilm</h1>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="backup-btn" class="inline-flex items-center gap-1 rounded-xl border border-zinc-700 bg-zinc-800/80 px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-700" title="导出或导入备份">
-          <i data-lucide="download" class="h-3.5 w-3.5"></i>
-          <span class="hidden sm:inline">备份</span>
+        <button id="backup-btn" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#252834] text-[#C4C7D0] transition hover:bg-[#303443]" title="云端同步与备份">
+          <i data-lucide="cloud" class="h-4 w-4"></i>
         </button>
-        <button id="new-roll-btn" class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-zinc-950 shadow-sm hover:bg-amber-400 active:scale-95 transition">
+        <button id="new-roll-btn" class="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F5B841] px-4 text-xs font-bold text-[#1F1600] shadow-sm transition hover:bg-[#F7C763] active:scale-95">
           <i data-lucide="plus" class="h-4 w-4"></i>
           <span>新建胶卷</span>
         </button>
@@ -280,13 +276,13 @@
   <!-- Collapsible Bottom-Right Navigation Bar -->
   <div id="bottom-nav-wrap" class="fixed bottom-4 right-4 z-30 flex h-11 items-center justify-end">
     <!-- Collapsed Pill Button (Bottom-Right Corner) -->
-    <button id="nav-expand-btn" type="button" class="nav-pill-btn absolute right-0 flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700/90 bg-zinc-900/90 text-amber-400 shadow-2xl backdrop-blur-md hover:scale-105 active:scale-95" title="展开导航栏">
+    <button id="nav-expand-btn" type="button" class="nav-pill-btn absolute right-0 flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700/90 bg-[#252834]/95 text-[#A8C7FA] shadow-2xl backdrop-blur-md hover:scale-105 active:scale-95" title="展开导航栏">
       <i data-lucide="compass" class="h-5 w-5"></i>
     </button>
 
     <!-- Expanded Bottom Navigation Bar -->
-    <div id="nav-bar-expanded" class="nav-bar-shell nav-bar-collapsed flex h-11 items-center gap-1 whitespace-nowrap rounded-2xl border border-zinc-700/90 bg-zinc-900/95 px-1.5 shadow-2xl backdrop-blur-md">
-      <button id="nav-tab-rolls" type="button" class="flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-zinc-950 transition">
+    <div id="nav-bar-expanded" class="nav-bar-shell nav-bar-collapsed flex h-11 items-center gap-1 whitespace-nowrap rounded-2xl border border-zinc-700/90 bg-[#1E2028]/95 px-1.5 shadow-2xl backdrop-blur-md">
+      <button id="nav-tab-rolls" type="button" class="flex items-center gap-1.5 rounded-xl bg-[#A8C7FA] px-3 py-2 text-xs font-bold text-[#062E6F] transition">
         <i data-lucide="film" class="h-4 w-4"></i>
         <span>胶卷柜</span>
       </button>
@@ -892,6 +888,53 @@
       return html;
     }
 
+    // Material 3 Expressive Wavy Progress Bar SVG (gentle low-amplitude wave + gap + straight track + end dot)
+    function renderWaveProgress(currentCount, totalCount = 36) {
+      const W = 320;
+      const H = 16;
+      const midY = 8;
+      const amp = 2.4;
+      const period = 20;
+      const ratio = Math.max(0, Math.min(1, currentCount / Math.max(1, totalCount)));
+      const padX = 4;
+      const usableW = W - padX * 2;
+      const activeEnd = padX + usableW * ratio;
+      const gap = ratio > 0 && ratio < 1 ? 7 : 0;
+
+      let wavePath = '';
+      if (ratio > 0) {
+        const pts = [];
+        const step = 2;
+        const limitX = ratio >= 1 ? (W - padX - 8) : activeEnd;
+        for (let x = padX; x <= limitX; x += step) {
+          const y = midY + Math.sin(((x - padX) / period) * Math.PI * 2) * amp;
+          pts.push(`${x === padX ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(2)}`);
+        }
+        const finalY = midY + Math.sin(((limitX - padX) / period) * Math.PI * 2) * amp;
+        pts.push(`L${limitX.toFixed(1)},${finalY.toFixed(2)}`);
+        wavePath = `<path d="${pts.join(' ')}" fill="none" stroke="#A8C7FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+
+      let trackLine = '';
+      if (ratio < 1) {
+        const trackStart = ratio > 0 ? Math.min(W - padX - 8, activeEnd + gap) : padX;
+        const trackEnd = W - padX - 7;
+        if (trackEnd > trackStart) {
+          trackLine = `<line x1="${trackStart.toFixed(1)}" y1="${midY}" x2="${trackEnd.toFixed(1)}" y2="${midY}" stroke="rgba(168,199,250,0.22)" stroke-width="2.6" stroke-linecap="round" />`;
+        }
+      }
+
+      const endDot = `<circle cx="${W - padX - 1.5}" cy="${midY}" r="2.2" fill="#A8C7FA" />`;
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="h-4 w-full overflow-visible" preserveAspectRatio="none">
+          ${wavePath}
+          ${trackLine}
+          ${endDot}
+        </svg>
+      `;
+    }
+
     // ==================== RENDER ROLLS LIST ====================
     function renderRolls() {
       const listEl = document.getElementById('rolls-list');
@@ -910,7 +953,7 @@
       listEl.innerHTML = '';
       rolls.forEach((roll) => {
         const card = document.createElement('section');
-        card.className = 'rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-3.5 shadow-lg sm:p-4';
+        card.className = 'rounded-[24px] border border-white/[0.06] bg-[#1C1D22] p-4 shadow-md sm:p-5';
 
         const baseCls = getBaseClass(roll.preset);
         const frameCount = roll.frames.length;
@@ -981,34 +1024,36 @@
         }
 
         card.innerHTML = `
-          <!-- Roll Header Metadata -->
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-sm font-bold text-stone-100 sm:text-base">${roll.model}</h2>
-                <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-[10px] font-medium text-amber-300">${frameCount} 张</span>
-              </div>
-              <div class="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-zinc-400">
-                <span>冲洗时间：${roll.developDate}</span>
-                ${roll.isoSpec ? `<span>${roll.isoSpec}</span>` : ''}
+          <!-- Material 3 Balanced Roll Header -->
+          <div class="mb-2 flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-sm font-bold text-[#E3E3E8] sm:text-base">${roll.model}</h2>
+              <div class="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-[#9EA2B0]">
+                <span>${roll.developDate}</span>
+                ${roll.isoSpec ? `<span>· ${roll.isoSpec}</span>` : ''}
               </div>
             </div>
+            <span class="shrink-0 rounded-full border border-[#A8C7FA]/25 bg-[#252834] px-2.5 py-0.5 text-[11px] font-semibold text-[#A8C7FA]">${frameCount} / ${totalSlots} 张</span>
+          </div>
 
-            <div class="flex items-center gap-1.5">
-              <button type="button" class="overview-roll-btn ${roll.visibleFrames >= totalSlots ? 'inline-flex' : 'hidden'} items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-indigo-500" data-roll-id="${roll.id}" data-overview-btn-for="${roll.id}" title="进入6×6印样全览">
-                <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i>
+          <!-- Material 3 Expressive Wave Progress + Action Pills -->
+          <div class="mb-3 space-y-2">
+            <div class="px-0.5">${renderWaveProgress(frameCount, totalSlots)}</div>
+            <div class="flex flex-wrap items-center justify-end gap-1.5">
+              <button type="button" class="overview-roll-btn ${roll.visibleFrames >= totalSlots ? 'inline-flex' : 'hidden'} items-center gap-1 rounded-full bg-[#A8C7FA] px-3 py-1 text-[11px] font-bold text-[#062E6F] shadow-xs hover:bg-[#D3E3FD]" data-roll-id="${roll.id}" data-overview-btn-for="${roll.id}" title="进入6×6印样全览">
+                <i data-lucide="layout-grid" class="h-3 w-3"></i>
                 <span>全览</span>
               </button>
-              <button type="button" class="edit-roll-btn inline-flex items-center gap-1 rounded-lg border border-zinc-700/80 bg-zinc-800/60 px-2 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-700" data-roll-id="${roll.id}" title="编辑型号与冲洗时间">
-                <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
+              <button type="button" class="edit-roll-btn inline-flex items-center gap-1 rounded-full bg-[#252834] px-2.5 py-1 text-[11px] font-medium text-[#C4C7D0] hover:bg-[#303443]" data-roll-id="${roll.id}" title="编辑型号与冲洗时间">
+                <i data-lucide="pencil" class="h-3 w-3"></i>
                 <span class="hidden sm:inline">编辑</span>
               </button>
-              <button type="button" class="add-frame-btn inline-flex items-center gap-1 rounded-lg bg-zinc-800 px-2.5 py-1.5 text-xs font-medium text-amber-300 hover:bg-zinc-700" data-roll-id="${roll.id}">
-                <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+              <button type="button" class="add-frame-btn inline-flex items-center gap-1 rounded-full bg-[#2E291C] px-3 py-1 text-[11px] font-semibold text-[#F5B841] hover:bg-[#3A3322]" data-roll-id="${roll.id}">
+                <i data-lucide="plus" class="h-3 w-3"></i>
                 <span>传图</span>
               </button>
-              <button type="button" class="delete-roll-btn rounded-lg p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-400" data-roll-id="${roll.id}" title="删除整卷">
-                <i data-lucide="trash-2" class="h-4 w-4"></i>
+              <button type="button" class="delete-roll-btn rounded-full p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-400" data-roll-id="${roll.id}" title="删除整卷">
+                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
               </button>
             </div>
           </div>
@@ -2255,7 +2300,7 @@
         const el = document.getElementById(t.id);
         const isActive = t.key === page;
         el.className = isActive
-          ? 'flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-zinc-950 transition'
+          ? 'flex items-center gap-1.5 rounded-xl bg-[#A8C7FA] px-3 py-2 text-xs font-bold text-[#062E6F] transition'
           : 'flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition';
       });
 
